@@ -1,0 +1,51 @@
+CREATE DATABASE IF NOT EXISTS spa_booking_system;
+USE spa_booking_system;
+
+CREATE TABLE services (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    duration INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE bookings (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    service_id INT(6) UNSIGNED NOT NULL,
+    booking_date DATE NOT NULL,
+    booking_time TIME NOT NULL,
+    health_concerns TEXT,
+    health_promo BOOLEAN DEFAULT FALSE,
+    booking_date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (service_id) REFERENCES services(id)
+);
+
+CREATE TABLE health_tips (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    content TEXT NOT NULL,
+    category VARCHAR(50),
+    date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO services (name, description, price, duration) VALUES
+('Swedish Massage', 'A gentle, relaxing massage that uses long strokes, kneading, and circular movements to help relieve muscle tension.', 950, 60),
+('Aromatherapy', 'Uses essential oils to enhance physical and psychological well-being. Each oil has specific healing properties.', 950, 60),
+('Hot Stone Massage', 'Heated stones are placed on specific points to warm and loosen tight muscles for a deeper massage experience.', 950, 75),
+('Deep Tissue Massage', 'Targets the deeper layers of muscle and connective tissue. The technique uses slower strokes with more pressure.', 950, 60),
+('Reflexology', 'Application of pressure to areas on the feet, hands and ears that correspond to different body organs and systems.', 950, 45);
+
+INSERT INTO health_tips (title, content, category) VALUES
+('Stay Hydrated', 'Drink at least 8 glasses of water daily to keep your skin glowing and your body functioning optimally.', 'General Wellness'),
+('Practice Deep Breathing', 'Take 5 minutes daily for deep breathing exercises to reduce stress and improve mental clarity.', 'Mental Health'),
+('Prioritize Sleep', 'Quality sleep is essential for recovery and overall health. Aim for 7-9 hours per night.', 'General Wellness'),
+('Regular Exercise', 'Aim for at least 30 minutes of moderate exercise most days of the week to maintain good health.', 'Fitness'),
+('Eat More Whole Foods', 'Focus on incorporating more fruits, vegetables, and whole grains into your diet for better nutrition.', 'Nutrition');
+
+-- Add a sample booking for testing
+INSERT INTO bookings (fullname, email, phone, service_id, booking_date, booking_time, health_concerns, health_promo) 
+VALUES ('Juan Dela Cruz', 'juan.delacruz@example.com', '09123456789', 1, '2023-12-15', '14:00:00', 'Lower back pain', 1);
